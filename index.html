@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leafit Journey - From Seed to Superfood</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="loader">
+        <div class="leaf-loader"></div>
+    </div>
+
+    <nav class="navbar glass-panel">
+        <div class="logo">Leafit<span class="highlight">.</span></div>
+        <div class="nav-links">
+            <a href="#seed">Seed</a>
+            <a href="#growth">Growth</a>
+
+            <a href="products.html">Products</a>
+            <a href="#delivery">Delivery</a>
+            <a href="admin.html" class="admin-link">Admin</a>
+        </div>
+        <button class="cta-small">Order Now</button>
+    </nav>
+
+    <main class="scroll-container">
+
+        <!-- SECTION 1: SEED -->
+        <section id="seed" class="section hero-section">
+            <div class="hero-bg-floating">
+                <div class="hero-bg-image"></div>
+            </div>
+            <div class="floating-particles" id="particles-seed"></div>
+            <div class="content-wrapper centered">
+                <!-- Seed removed -->
+                <h1 class="hero-title">Small Seed. <br><span class="gradient-text">Big Nutrition.</span></h1>
+                <p class="hero-subtitle">Watch the journey of your superfood.</p>
+                <div class="scroll-indicator">
+                    <span>Scroll to Grow</span>
+                    <i data-lucide="arrow-down"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: GROWTH -->
+        <section id="growth" class="section growth-section">
+            <div class="growth-layout">
+                <div class="growth-visual">
+                    <svg class="vine-svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <linearGradient id="stem-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#556B2F;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#6B8E23;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="leaf-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6B8E23;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#9ACD32;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="leaf-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.2" />
+                            </filter>
+                        </defs>
+
+                        <!-- Main Stem -->
+                        <path class="stem-path" d="M200,600 C200,500 210,400 200,300 C190,200 200,100 200,50"
+                            stroke="url(#stem-gradient)" stroke-width="6" fill="none" stroke-linecap="round" />
+
+                        <!-- Realistic Leaves (Using Groups for Animation) -->
+                        <g class="leaf-group" transform="translate(200, 550) rotate(-45)">
+                            <path class="real-leaf" d="M0,0 Q50,-40 100,0 Q50,40 0,0" fill="url(#leaf-gradient)"
+                                filter="url(#leaf-shadow)" />
+                            <path class="leaf-vein" d="M0,0 Q50,-5 90,0" stroke="#4a6e12" stroke-width="1"
+                                fill="none" />
+                        </g>
+
+                        <g class="leaf-group right" transform="translate(200, 480) rotate(45) scale(-1, 1)">
+                            <path class="real-leaf" d="M0,0 Q60,-50 120,0 Q60,50 0,0" fill="url(#leaf-gradient)"
+                                filter="url(#leaf-shadow)" />
+                            <path class="leaf-vein" d="M0,0 Q60,-5 110,0" stroke="#4a6e12" stroke-width="1"
+                                fill="none" />
+                        </g>
+
+                        <g class="leaf-group" transform="translate(195, 400) rotate(-45)">
+                            <path class="real-leaf" d="M0,0 Q60,-50 120,0 Q60,50 0,0" fill="url(#leaf-gradient)"
+                                filter="url(#leaf-shadow)" />
+                            <path class="leaf-vein" d="M0,0 Q60,-5 110,0" stroke="#4a6e12" stroke-width="1"
+                                fill="none" />
+                        </g>
+
+                        <g class="leaf-group right" transform="translate(205, 320) rotate(45) scale(-1, 1)">
+                            <path class="real-leaf" d="M0,0 Q70,-60 140,0 Q70,60 0,0" fill="url(#leaf-gradient)"
+                                filter="url(#leaf-shadow)" />
+                            <path class="leaf-vein" d="M0,0 Q70,-5 130,0" stroke="#4a6e12" stroke-width="1"
+                                fill="none" />
+                        </g>
+
+                        <g class="leaf-group" transform="translate(195, 220) rotate(-45)">
+                            <path class="real-leaf" d="M0,0 Q70,-60 140,0 Q70,60 0,0" fill="url(#leaf-gradient)"
+                                filter="url(#leaf-shadow)" />
+                            <path class="leaf-vein" d="M0,0 Q70,-5 130,0" stroke="#4a6e12" stroke-width="1"
+                                fill="none" />
+                        </g>
+
+                        <g class="leaf-group right" transform="translate(205, 120) rotate(45) scale(-1, 1)">
+                            <path class="real-leaf" d="M0,0 Q50,-40 100,0 Q50,40 0,0" fill="url(#leaf-gradient)"
+                                filter="url(#leaf-shadow)" />
+                            <path class="leaf-vein" d="M0,0 Q50,-5 90,0" stroke="#4a6e12" stroke-width="1"
+                                fill="none" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="growth-details">
+                    <div class="growth-grid">
+                        <div class="growth-card glass-card">
+                            <h3 class="highlight-text">Organic</h3>
+                            <p>Pure seeds, no synthetic additives.</p>
+                        </div>
+                        <div class="growth-card glass-card">
+                            <h3 class="highlight-text">No Pesticides</h3>
+                            <p>Grown in a controlled cosmic environment.</p>
+                        </div>
+                        <div class="growth-card glass-card">
+                            <h3 class="highlight-text">Hydroponic</h3>
+                            <p>Water-efficient zero-G systems.</p>
+                        </div>
+                        <div class="growth-card glass-card">
+                            <h3 class="highlight-text">Nutrient-Rich</h3>
+                            <p>Elevated minerals for maximum vitality.</p>
+                        </div>
+                    </div>
+                    <h2 class="growth-slogan">Grown Naturally. Elevated by Care.</h2>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- SECTION 4: DELIVERY -->
+        <section id="delivery" class="section delivery-section">
+            <div class="map-background">
+                <!-- SVG Map Path -->
+                <svg class="delivery-route" viewBox="0 0 800 600">
+                    <path class="route-path" d="M100,300 Q400,100 700,300" stroke="#4ade80" stroke-width="2" fill="none"
+                        stroke-dasharray="10 5" />
+                    <circle cx="100" cy="300" r="5" fill="#fff" />
+                    <circle cx="700" cy="300" r="5" fill="#4ade80" />
+                </svg>
+            </div>
+            <div class="delivery-content">
+                <div class="delivery-card glass-panel">
+                    <h2>From Our Farm to Your Fork</h2>
+                    <p>Delivered fresh within 24 hours of harvest.</p>
+                    <button class="cta-primary">Order Fresh Today</button>
+                    <div class="delivery-status">
+                        <div class="status-step active">Packaged</div>
+                        <div class="status-line"></div>
+                        <div class="status-step">In Transit</div>
+                        <div class="status-line"></div>
+                        <div class="status-step">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Leafit Microgreens. Cultivating Health.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

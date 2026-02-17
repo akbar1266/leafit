@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leafit | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .admin-layout {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #2F3E2F;
+            /* Deep Olive */
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #FAFAF8;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: rgba(250, 250, 248, 0.7);
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: var(--bg-main);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .card-title {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            background: rgba(0, 0, 0, 0.03);
+            /* Darker tint for light mode visibility */
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 0.8rem;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-green);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">Leafit<span class="highlight">.</span> Admin</div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item">
+                    <i data-lucide="sprout"></i>
+                    <span>Products</span>
+                </div>
+                <div class="nav-item">
+                    <i data-lucide="shopping-bag"></i>
+                    <span>Orders</span>
+                </div>
+                <div class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </div>
+                <a href="index.html" class="nav-item" style="margin-top: auto;">
+                    <i data-lucide="log-out"></i>
+                    <span>Back to Site</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h2>Dashboard Overview</h2>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-title">Total Orders</div>
+                    <div class="card-value">1,248</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Active Subscriptions</div>
+                    <div class="card-value">856</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Monthly Revenue</div>
+                    <div class="card-value">$12,450</div>
+                </div>
+            </div>
+
+            <!-- Customization Panel -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">Website Customization</h3>
+                <form class="settings-form" onsubmit="event.preventDefault(); alert('Settings Saved!');">
+                    <div class="form-group">
+                        <label class="form-label">Plant Growth Speed (Animation Duration)</label>
+                        <div class="slider-container">
+                            <input type="range" class="form-input" min="1" max="10" value="5" style="width: 100%;">
+                            <span>5s</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Hero Headline</label>
+                        <input type="text" class="form-input" value="Small Seed. Big Nutrition.">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Theme Accent Color</label>
+                        <input type="color" class="form-input" value="#4ade80" style="height: 50px;">
+                    </div>
+
+                    <button class="cta-primary" style="align-self: flex-start;">Save Changes</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
